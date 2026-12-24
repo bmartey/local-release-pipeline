@@ -1,0 +1,19 @@
+name: Suggest an idea
+description: A new check, standard test or improvement
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Everyone can read this. Please leave out your own app names, server names, passwords and keys.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would this help you do?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What do you suggest?
+    validations:
+      required: true

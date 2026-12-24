@@ -1,0 +1,31 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.10", "3.14"]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -I -m py_compile release.py standard_tests.py test_standard_tests.py
+      - run: python -I test_standard_tests.py
+      - name: init, list and help in a temporary folder
+        run: |
+          set -e
+          t=$(mktemp -d)
+          mkdir "$t/app"
+          RELEASE_HOME="$t/work" python -I release.py init "$t/app" --name demo
+          test -f "$t/app/release.json"
+          RELEASE_HOME="$t/work" python -I release.py list
+          python -I release.py --help > /dev/null

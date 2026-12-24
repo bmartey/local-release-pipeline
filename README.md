@@ -29,6 +29,39 @@ app folder ──CI──► checked ──CD──► staging copy ──CO─�
 4. Copy `apps.example.json` to `apps.json` and add `"<app>": "<app-folder>"`. You can also pass the app folder instead of a name.
 5. Run `python release.py ci <app>`.
 
+You can do these steps yourself, or [let your AI coding agent do them](#let-your-ai-coding-agent-set-it-up).
+
+## Let your AI coding agent set it up
+
+This works with an agent that can read files and run commands on your computer, such as Claude Code, Codex, Gemini CLI or Cursor. Download and unzip this repository, start a chat in the unzipped folder, change the two folders in the first lines, and paste this:
+
+```
+Set up this release pipeline for one of my apps.
+Pipeline work folder (RELEASE_HOME): C:/release-work
+My app's folder: C:/work/my-app
+
+1. Read README.md, the top of release.py and examples/release.example.json. Tell me in three sentences what CI, CD and CO will do.
+2. Check which of these are installed: Python 3.10 or newer, Git, Docker, Node.js. Tell me what is missing and what that means (for example, no Docker means no production image build). Stop if Python is missing.
+3. Look at my app folder: its language, how it is started, its tests, its Dockerfile and its health address. Do not open .env or any file that holds passwords or keys; read .env.example for setting names only.
+4. Run: python release.py init <my app folder> --name <short app name>
+5. Fill in release.json from what you found: "ship" (only files the server needs), "never" (local-only files), "ci.tests", "ci.health", "ci.build", "live" and "server". Put [CHECK] where you are not sure. Show me the whole file and wait for my OK.
+6. Copy apps.example.json to apps.json and add my app.
+7. Set RELEASE_HOME to my pipeline work folder for this chat, then run: python release.py ci <app> --quick
+8. Show me what passed, failed or warned, and what each failure means. Suggest fixes, but do not change my app's code without my OK.
+9. Tell me the commands for the full CI, CD and CO, and remind me that CO only shows a plan until I add --yes myself.
+
+Do not run cd or co unless I ask. Never run co with --yes. Never copy, print or change .env files, passwords or keys. Never connect to my server.
+```
+
+**Day to day,** in a chat in this folder (with `RELEASE_HOME` set):
+
+```
+Run CI for my-app. If it passes, show me the CD plan with --dry-run and wait for my OK.
+After CD, give me the staging address to test. I will tell you when to run CO.
+```
+
+Read what your agent wants to run before you approve it, and read every `co-<time>-checklist.md` yourself before installing anything on a server.
+
 ## What each step does
 
 **CI**

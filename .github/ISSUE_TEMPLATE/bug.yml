@@ -1,0 +1,34 @@
+name: Something does not work
+description: CI, CD, CO, confirm or install.sh did the wrong thing
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Everyone can read this. Please leave out your own app names, server names, paths, passwords and keys.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you run?
+      placeholder: For example, python release.py cd myapp --dry-run
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Your setup
+      placeholder: Windows 11, Python 3.12, Docker Desktop 4.x
+    validations:
+      required: true
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you send
+      options:
+        - label: I removed private details from this report
+          required: true
