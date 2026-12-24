@@ -1,0 +1,27 @@
+{
+  "name": "myapp",
+  "staging_up": "docker compose up -d --build",
+  "staging_health": "http://localhost:8101/api/health",
+  "staging_url": "http://localhost:8101",
+  "live": "/path/to/a/mirror/of/the/server/apps/myapp",
+  "ship": ["backend/*.py", "backend/requirements.txt", "frontend/**/*", "Dockerfile.prod", ".env.example"],
+  "never": ["Dockerfile.dev", "backend/tests/*"],
+  "backup_prefix": {"staging": "myapp_staging", "live": "myapp_live"},
+  "exposed": "yes",
+  "ci": {
+    "health": "http://localhost:8100/api/health",
+    "tests": {
+      "commands": ["python -m pytest backend/tests -q"],
+      "timeout": 900
+    },
+    "build": {"dockerfile": "Dockerfile.prod", "tag": "release-ci/myapp:latest"},
+    "semgrep_accepted": []
+  },
+  "server": {
+    "root": "the folder on the server that holds docker-compose.yml",
+    "app_dir": "apps/myapp",
+    "rebuild": "docker compose build --no-cache myapp && docker compose up -d myapp",
+    "health": "curl -fsS http://127.0.0.1:8100/api/health",
+    "rollback": "restore the files saved by install.sh --apply, then rebuild"
+  }
+}
