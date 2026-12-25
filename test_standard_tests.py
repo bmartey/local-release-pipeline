@@ -14,7 +14,8 @@ class Bad(BaseHTTPRequestHandler):
         elif p=="/api/crash": code=500
         elif "no-such-page" in p: body="Traceback (most recent call last)"
         self.send_response(code); self.send_header("Content-Type",kind); self.send_header("Set-Cookie","sid=1")
-        self.send_header("Access-Control-Allow-Origin",self.headers.get("Origin","")); self.send_header("Access-Control-Allow-Credentials","true")
+        probe="https://release-ci.example"   # echo only the test's own origin, never a raw request value
+        self.send_header("Access-Control-Allow-Origin",probe if self.headers.get("Origin")==probe else ""); self.send_header("Access-Control-Allow-Credentials","true")
         self.end_headers(); self.wfile.write(body.encode())
 srv=ThreadingHTTPServer(("127.0.0.1",0),Bad); threading.Thread(target=srv.serve_forever,daemon=True).start()
 q=lambda *_:None; url=f"http://127.0.0.1:{srv.server_port}/health"
