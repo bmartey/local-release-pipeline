@@ -16,3 +16,17 @@ This is a small project looked after in spare time, so a reply may take a few da
 - Changing, deleting or backing up files outside the folders it was given
 
 A test or scanner that misses a problem in your app is not a security problem in the pipeline by itself. Open a normal issue for that.
+
+## How to report
+
+Use private vulnerability reporting: https://github.com/bmartey/local-release-pipeline/security/advisories/new
+
+## What happens next
+
+- You get a reply within 7 days.
+- A confirmed vulnerability is fixed in a new release, normally within 30 days, and published as a security advisory that credits you unless you would rather not be named.
+- Please keep it private until the fix is released (coordinated disclosure).
+
+## Supported versions
+
+Only the latest release gets security fixes.
