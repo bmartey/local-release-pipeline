@@ -1,5 +1,7 @@
 # Local release pipeline: CI, CD and CO
 
+[![Tests](https://github.com/bmartey/local-release-pipeline/actions/workflows/tests.yml/badge.svg)](https://github.com/bmartey/local-release-pipeline/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/bmartey/local-release-pipeline/badge)](https://scorecard.dev/viewer/?uri=github.com/bmartey/local-release-pipeline)
+
 A release pipeline for small web apps that runs on your own computer. One Python file (`release.py`), one manifest per app (`release.json`), no build server and no account anywhere.
 
 It checks your app, copies it to a staging copy for you to test, then to a live copy, and packs a self-checking bundle with a step-by-step checklist for your server. **It never connects to your server.** You install the bundle there yourself.
@@ -355,6 +357,20 @@ python -I test_standard_tests.py
 ```
 
 GitHub runs these on Windows, macOS and Linux with Python 3.10 and 3.14.
+
+## Related tools
+
+- **Use it with an AI agent:** [Agent Skills](https://github.com/bmartey/agent-skills) has a `release-pipeline` skill for this tool. In Claude Code: `/plugin marketplace add bmartey/agent-skills`, then `/plugin install agent-skills@agent-skills`.
+
+More small open tools by the same author:
+
+- [AI Memory Starter Kit](https://github.com/bmartey/ai-memory-starter-kit): a memory for your AI coding assistant that lasts between chats
+- [External Security Check](https://github.com/bmartey/external-security-check): a read-only outside check of a live website
+- [Clean GitHub Copy](https://github.com/bmartey/clean-github-copy): publish a clean, general copy of a private project
+- [Secure App Starter](https://github.com/bmartey/secure-app-starter): security standards, an app checklist and passkey sign-in
+- [Agent Skills](https://github.com/bmartey/agent-skills): skills that let an AI coding agent run these tools for you
+- [SSL Converter](https://github.com/bmartey/ssl-converter): convert certificates and keys between formats
+- [Domain Search](https://github.com/bmartey/domain-search): find your hostnames and watch their certificates and uptime
 
 ## Contributing and security
 
